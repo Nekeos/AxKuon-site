@@ -2,7 +2,6 @@
 <html lang="ru">
 <head>
 
-    <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
         (function(m,e,t,r,i,k,a){
             m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -14,7 +13,6 @@
         ym(112506059, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
     </script>
     <noscript><div><img src="https://mc.yandex.ru/watch/112506059" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-    <!-- /Yandex.Metrika counter -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
@@ -29,7 +27,6 @@
 
   <style>
 
-  /* Скроллбар */
     ::-webkit-scrollbar { width: 10px; }
     ::-webkit-scrollbar-track { background: #0c0c0f; }
     ::-webkit-scrollbar-thumb {
@@ -192,7 +189,6 @@
       margin: 0 auto;
     }
 
-    /* ПОИСК И ФИЛЬТРЫ */
     .controls {
       display: flex;
       flex-direction: column;
@@ -324,7 +320,6 @@
 
     .results-info.visible { display: block; }
 
-    /* СПИСОК НОВОСТЕЙ */
     .news-list {
       display: flex;
       flex-direction: column;
@@ -386,7 +381,6 @@
 
     .news-card.hidden { display: none; }
 
-    /* АНИМАЦИЯ ПОЯВЛЕНИЯ */
     @keyframes fadeInUp {
       from {
         opacity: 0;
@@ -637,7 +631,6 @@
       color: #a78bfa;
     }
 
-    /* УЛУЧШЕННЫЙ ПУСТОЙ ЭКРАН */
     .no-results {
       text-align: center;
       padding: 80px 24px;
@@ -706,7 +699,6 @@
     .reset-btn i { transition: transform 0.3s; }
     .reset-btn:hover i { transform: rotate(180deg); }
 
-    /* ПРЕМИУМ ФУТЕР */
     .site-footer {
       position: relative;
       margin-top: 80px;
@@ -856,7 +848,6 @@
       50% { transform: scale(1.15); }
     }
 
-    /* КНОПКА "НАВЕРХ" */
     .scroll-top-btn {
       position: fixed;
       bottom: 32px;
@@ -900,7 +891,6 @@
       transform: translateY(-2px) scale(1);
     }
 
-    /* РЕКЛАМА */
     .ad-side {
       position: fixed;
       top: 100px;
@@ -930,6 +920,10 @@
       margin: 0 !important;
     }
 
+    /* Реклама должна быть кликабельной, несмотря на защиту картинок */
+    ins.mrg-tag img,
+    ins.mrg-tag iframe { pointer-events: auto; }
+
     .mobile-ad-top,
     .mobile-ad-bottom { display: none; }
 
@@ -956,7 +950,6 @@
       }
     }
 
-    /* МОБИЛЬНАЯ АДАПТАЦИЯ */
     @media (max-width: 900px) {
       .footer-grid {
         grid-template-columns: 1fr 1fr;
@@ -1074,13 +1067,15 @@
     </div>
   </header>
 
-  <!-- Мобильная реклама сверху -->
   <div class="mobile-ad-top">
-    <ins class="mrg-tag" 
+    <ins class="mrg-tag"
         style="display:inline-block;width:320px;height:50px"
-        data-ad-client="ad-2064565" 
+        data-ad-client="ad-2064565"
         data-ad-slot="2064565">
     </ins>
+    <script>
+        (MRGtag = window.MRGtag || []).push({});
+    </script>
   </div>
 
   <main class="container">
@@ -1089,13 +1084,12 @@
       <p>Анонсы, обновления, статьи и события из жизни AxKuon. Будьте в курсе всего.</p>
     </div>
 
-    <!-- ПОИСК И ФИЛЬТРЫ -->
     <div class="controls">
       <div class="search-wrap">
         <i class="fas fa-search"></i>
-        <input type="text" 
-               class="search-input" 
-               id="searchInput" 
+        <input type="text"
+               class="search-input"
+               id="searchInput"
                placeholder="Поиск по новостям..."
                autocomplete="off">
         <button class="search-clear" id="searchClear" aria-label="Очистить" type="button">
@@ -1112,7 +1106,6 @@
       <div class="results-info" id="resultsInfo"></div>
     </div>
 
-    <!-- СПИСОК НОВОСТЕЙ -->
     <div class="news-list" id="newsList">
       <div class="news-loading">
         <i class="fas fa-spinner fa-spin"></i>
@@ -1121,16 +1114,17 @@
     </div>
   </main>
 
-  <!-- Мобильная реклама снизу -->
   <div class="mobile-ad-bottom">
-    <ins class="mrg-tag" 
+    <ins class="mrg-tag"
         style="display:inline-block;width:240px;height:400px"
-        data-ad-client="ad-2064264" 
+        data-ad-client="ad-2064264"
         data-ad-slot="2064264">
     </ins>
+    <script>
+        (MRGtag = window.MRGtag || []).push({});
+    </script>
   </div>
 
-  <!-- ФУТЕР -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -1154,7 +1148,6 @@
           </ul>
         </div>
 
-        <!-- Проекты -->
         <div class="footer-col">
           <h4>Проекты</h4>
           <ul class="footer-links">
@@ -1164,7 +1157,6 @@
           </ul>
         </div>
 
-        <!-- Соцсети -->
         <div class="footer-col">
           <h4>Мы в соцсетях</h4>
           <div class="footer-social">
@@ -1192,44 +1184,53 @@
     </div>
   </footer>
 
-  <!-- КНОПКА "НАВЕРХ" -->
   <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Наверх" type="button">
     <i class="fas fa-arrow-up"></i>
   </button>
 
-<!-- Левый столбец рекламы (ПК) -->
 <div class="ad-side ad-left">
   <div class="ad-block">
-    <ins class="mrg-tag" 
+    <ins class="mrg-tag"
         style="display:inline-block;width:240px;height:400px"
-        data-ad-client="ad-2064264" 
+        data-ad-client="ad-2064264"
         data-ad-slot="2064264">
     </ins>
+    <script>
+        (MRGtag = window.MRGtag || []).push({});
+    </script>
   </div>
   <div class="ad-block">
-    <ins class="mrg-tag" 
+    <ins class="mrg-tag"
         style="display:inline-block;width:240px;height:400px"
-        data-ad-client="ad-2064264" 
+        data-ad-client="ad-2064264"
         data-ad-slot="2064264">
     </ins>
+    <script>
+        (MRGtag = window.MRGtag || []).push({});
+    </script>
   </div>
 </div>
 
-<!-- Правый столбец рекламы (ПК) -->
 <div class="ad-side ad-right">
   <div class="ad-block">
-    <ins class="mrg-tag" 
+    <ins class="mrg-tag"
         style="display:inline-block;width:240px;height:400px"
-        data-ad-client="ad-2064264" 
+        data-ad-client="ad-2064264"
         data-ad-slot="2064264">
     </ins>
+    <script>
+        (MRGtag = window.MRGtag || []).push({});
+    </script>
   </div>
   <div class="ad-block">
-    <ins class="mrg-tag" 
+    <ins class="mrg-tag"
         style="display:inline-block;width:240px;height:400px"
-        data-ad-client="ad-2064264" 
+        data-ad-client="ad-2064264"
         data-ad-slot="2064264">
     </ins>
+    <script>
+        (MRGtag = window.MRGtag || []).push({});
+    </script>
   </div>
 </div>
 
@@ -1249,7 +1250,6 @@
   var resultsInfo = document.getElementById('resultsInfo');
   var scrollTopBtn = document.getElementById('scrollTopBtn');
 
-  // ЗАГРУЗКА
   fetch('news.json')
     .then(function(r) {
       if (!r.ok) throw new Error('news.json не найден (ошибка ' + r.status + ')');
@@ -1274,7 +1274,6 @@
         '</div>';
     });
 
-  // ФИЛЬТРЫ
   function buildFilters() {
     var categories = {};
     allNews.forEach(function(item) {
@@ -1308,7 +1307,6 @@
     setFilter('all');
   });
 
-  // ПОИСК
   searchInput.addEventListener('input', function() {
     currentSearch = this.value.trim().toLowerCase();
     searchClear.classList.toggle('visible', currentSearch.length > 0);
@@ -1323,7 +1321,6 @@
     renderNews();
   });
 
-  // ПОДСВЕТКА
   function highlight(text, query) {
     if (!query) return escapeHtml(text);
     var escaped = escapeHtml(text);
@@ -1341,7 +1338,6 @@
     return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
 
-  // СБРОС ФИЛЬТРОВ
   function resetFilters() {
     currentFilter = 'all';
     currentSearch = '';
@@ -1356,7 +1352,6 @@
 
   window.resetFilters = resetFilters;
 
-  // РЕНДЕР
   function renderNews() {
     var months = ['Января','Февраля','Марта','Апреля','Мая','Июня','Июля','Августа','Сентября','Октября','Ноября','Декабря'];
 
@@ -1424,7 +1419,6 @@
     }).join('');
   }
 
-  // КНОПКА "НАВЕРХ"
   window.addEventListener('scroll', function() {
     if (window.pageYOffset > 400) {
       scrollTopBtn.classList.add('visible');
@@ -1437,7 +1431,6 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // ГОРЯЧИЕ КЛАВИШИ
   document.addEventListener('keydown', function(e) {
     if ((e.ctrlKey && e.key === 'k') || (e.key === '/' && document.activeElement !== searchInput)) {
       e.preventDefault();
@@ -1457,6 +1450,11 @@
 
 <script>
   (MRGtag = window.MRGtag || []).push({});
+  window.addEventListener('load', function() {
+    if (window.MRGtag) {
+      window.MRGtag.push({});
+    }
+  });
 </script>
 </body>
 </html>
