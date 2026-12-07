@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.Axkuon.english",
+      "sha256_cert_fingerprints": [
+        "38:4A:7D:BE:E5:2E:1E:20:8C:33:E4:FD:DE:CC:22:1F:3F:A6:98:F0:5C:5F:6E:D8:F5:32:CD:FA:95:BA:D8:19",
+        "74:54:88:F3:4C:25:5F:4F:33:55:7D:71:2C:7E:9E:C9:08:E9:AB:74:6F:6A:6F:E1:59:1F:B7:18:51:4D:A6:BA",
+        "23:6F:9E:AE:F3:D9:B0:29:15:12:F2:1E:76:BF:87:8A:11:70:42:DC:32:36:0A:44:9C:DE:A3:5C:40:CF:46:4A"
+      ]
+    }
+  }
+]
