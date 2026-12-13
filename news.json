@@ -62,11 +62,11 @@
       "pinned": false
     },
     {
-      "date": "2026-10-10",
-      "category": "Обновление",
-      "title": "Небольшое обновление FileDrop",
-      "description": "Промежуточное обновление для FileDrop",
-      "md": "FileDrop-2.4.0.md",
+      "date": "2026-12-12",
+      "category": "Обновление" "Анонс",
+      "title": "Шахматы и FileDrop 3.5",
+      "description": "Шахматы и FileDrop 3.5 — что нового?",
+      "md": "announcement_chess_filedrop_3_5.md",
       "button": "Читать",
       "icon": "check-circle",
       "image": "images/FileDrop/FileDrop-icon.png",
