@@ -1,7 +1,7 @@
 ---
 title: Шахматы и FileDrop 3.5 — что нового?
 category: Новости
-date: 2026-13-12
+date: 2026-12-13
 author: Nekeos
 authorRole: Разработчик
 authorAvatar: ../images/avatars/konata-nekeos.jpg
