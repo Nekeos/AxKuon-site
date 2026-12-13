@@ -1188,8 +1188,8 @@
   var params = new URLSearchParams(window.location.search);
   var file = params.get('file');
 
-  // Принимаем и ?file=name, и ?file=name.md, и ?file=name.txt
-  if (file) file = file.replace(/\.(md|txt)$/i, '');
+  // Принимаем и ?file=name, и ?file=name.md
+  if (file) file = file.replace(/\.md$/i, '');
 
   var mainEl = document.getElementById('articleMain');
 
@@ -1206,8 +1206,7 @@
   // ============================================
   // 2. Загружаем news.json и ищем запись с md
   // ============================================
-  // ВАЖНОЕ ИЗМЕНЕНИЕ: ищем .txt файл вместо .md
-  var mdFileName = file + '.txt'; 
+  var mdFileName = file + '.md';
   var articleMeta = null;
 
   fetch('../news.json')
@@ -1215,7 +1214,7 @@
     .catch(function() { return []; }) // статья откроется, даже если news.json недоступен
     .then(function(news) {
       articleMeta = (news || []).find(function(n) {
-        return n.md && n.md.replace(/\.(md|txt)$/i, '') === file;
+        return n.md && n.md.replace(/\.md$/i, '') === file;
       });
       return fetch(mdFileName).then(function(r) {
         if (!r.ok) throw new Error('Файл статьи не найден: ' + mdFileName);
@@ -1691,7 +1690,7 @@
         });
 
         var others = news.filter(function(item) {
-          if (item.md && item.md.replace(/\.(md|txt)$/i, '') === currentFile) return false;
+          if (item.md && item.md.replace(/\.md$/i, '') === currentFile) return false;
           return !!(item.md || item.url);
         });
 
@@ -1708,7 +1707,7 @@
           var dateStr = d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
           var href;
           if (n.md) {
-            href = 'article.html?file=' + encodeURIComponent(n.md.replace(/\.(md|txt)$/, ''));
+            href = 'article.html?file=' + encodeURIComponent(n.md.replace(/\.md$/, ''));
           } else if (n.url && n.url.indexOf('http') === 0) {
             href = n.url;
           } else if (n.url) {
