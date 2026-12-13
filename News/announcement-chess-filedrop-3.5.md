@@ -1,12 +1,12 @@
 ---
 title: Шахматы и FileDrop 3.5 — что нового?
-category: Новости
+category: Анонс
 date: 2026-12-13
 author: Fikd
 authorRole: Тестер | Редактор
 authorAvatar: ../images/avatars/Fikd.jpg
 readingTime: 2
-breadcrumbTitle: Новости
+breadcrumbTitle: Анонс
 figureCaption: Новые возможности проекта
 releaseText: FileDrop 3.5
 ---
