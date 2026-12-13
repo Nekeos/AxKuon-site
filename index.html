@@ -39,11 +39,53 @@
       scrollbar-color: rgba(167, 139, 250, 0.3) #0c0c0f;
     }
 
+    /* Блокировка выделения везде, кроме почты */
     * {
       -webkit-user-select: none;
       -moz-user-select: none;
       -ms-user-select: none;
       user-select: none;
+    }
+
+    .copy-email {
+      cursor: pointer;
+      color: #c4b5fd;
+      font-weight: 700;
+      position: relative;
+      transition: color 0.2s;
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    .copy-email:hover {
+      color: #e9d5ff;
+      text-decoration: underline;
+    }
+
+    /* Всплывающая подсказка "Скопировано!" */
+    .copy-email::after {
+      content: 'Скопировано!';
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      background: #a78bfa;
+      color: #0c0c0f;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .copy-email.copied::after {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
     }
 
     img {
@@ -101,7 +143,8 @@
     .tg-link:hover,
     .max-link:hover,
     .vk-link:hover,
-    .rustore-link:hover {
+    .rustore-link:hover,
+    .gplay-link:hover {
       color: #fff;
       background: #a78bfa;
       border-color: #a78bfa;
@@ -121,6 +164,51 @@
       scroll-behavior: smooth;
     }
 
+    /* Новогодний снегопад (крупные снежинки) */
+    .snowflakes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: #ffffff;
+      font-size: 1.2rem;
+      opacity: 0.7;
+      animation: fall linear infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Задаем разные размеры и скорости падения для естественности */
+    .snowflake:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; font-size: 1.5rem; opacity: 0.9; }
+    .snowflake:nth-child(2) { left: 20%; animation-duration: 12s; animation-delay: 2s; font-size: 1rem; opacity: 0.6; }
+    .snowflake:nth-child(3) { left: 30%; animation-duration: 10s; animation-delay: 4s; font-size: 1.8rem; opacity: 0.8; }
+    .snowflake:nth-child(4) { left: 40%; animation-duration: 14s; animation-delay: 1s; font-size: 1.2rem; opacity: 0.7; }
+    .snowflake:nth-child(5) { left: 50%; animation-duration: 9s; animation-delay: 5s; font-size: 1rem; opacity: 0.5; }
+    .snowflake:nth-child(6) { left: 60%; animation-duration: 11s; animation-delay: 3s; font-size: 1.6rem; opacity: 0.8; }
+    .snowflake:nth-child(7) { left: 70%; animation-duration: 13s; animation-delay: 0s; font-size: 1.3rem; opacity: 0.7; }
+    .snowflake:nth-child(8) { left: 80%; animation-duration: 10s; animation-delay: 6s; font-size: 1.1rem; opacity: 0.6; }
+    .snowflake:nth-child(9) { left: 90%; animation-duration: 15s; animation-delay: 2s; font-size: 1.4rem; opacity: 0.9; }
+    .snowflake:nth-child(10) { left: 15%; animation-duration: 9s; animation-delay: 7s; font-size: 1.7rem; opacity: 0.8; }
+    .snowflake:nth-child(11) { left: 55%; animation-duration: 11s; animation-delay: 1s; font-size: 1rem; opacity: 0.5; }
+    .snowflake:nth-child(12) { left: 85%; animation-duration: 12s; animation-delay: 4s; font-size: 1.2rem; opacity: 0.7; }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10px) rotate(0deg);
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
     body::before {
       content: '';
       position: fixed;
@@ -129,7 +217,7 @@
       transform: translateX(-50%);
       width: 800px;
       height: 800px;
-      background: radial-gradient(circle, rgba(167, 139, 250, 0.06) 0%, transparent 60%);
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.08) 0%, transparent 60%);
       pointer-events: none;
       z-index: 0;
     }
@@ -220,7 +308,7 @@
 
     /* Hero */
     .hero {
-      padding: 80px 0 60px;
+      padding: 60px 0 40px;
       text-align: center;
     }
 
@@ -273,9 +361,83 @@
 
     .badge i { color: #a78bfa; }
 
+    /* Блок новости / релиза */
+    .updates-banner {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.15) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+      animation-delay: 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .updates-banner::before {
+      content: '❄️';
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      font-size: 4rem;
+      opacity: 0.1;
+      transform: rotate(20deg);
+    }
+
+    .updates-banner-content {
+      flex: 1;
+      min-width: 250px;
+      z-index: 1;
+    }
+
+    .updates-banner h3 {
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .updates-banner h3 i {
+      color: #4ade80;
+    }
+
+    .updates-banner p {
+      color: #b0b0c0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .btn-primary {
+      background: #a78bfa;
+      color: #0c0c0f;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    .btn-primary:hover {
+      background: #c4b5fd;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -10px rgba(167, 139, 250, 0.5);
+    }
+
     /* Секции */
     section {
-      padding: 70px 0;
+      padding: 60px 0;
       position: relative;
       z-index: 1;
     }
@@ -617,6 +779,21 @@
       color: #a78bfa;
     }
 
+    /* Новогодняя гирлянда в футере */
+    .footer-garland {
+      text-align: center;
+      font-size: 1.2rem;
+      letter-spacing: 8px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.5));
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { opacity: 0.8; }
+      to { opacity: 1; text-shadow: 0 0 15px #a78bfa; }
+    }
+
     .footer-bottom {
       padding: 24px 0;
       display: flex;
@@ -660,6 +837,14 @@
         grid-template-columns: 1fr;
         gap: 32px;
       }
+      .updates-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px;
+      }
+      .updates-banner h3 {
+        justify-content: center;
+      }
     }
 
     @media (max-width: 768px) {
@@ -685,7 +870,7 @@
       }
       .logo { font-size: 1.5rem; }
 
-      .hero { padding: 50px 0 40px; }
+      .hero { padding: 40px 0 30px; }
       .hero h1 { font-size: 2rem; }
       .hero p { font-size: 1rem; }
 
@@ -732,13 +917,28 @@
   </style>
 </head>
 <body>
+  <!-- Фон с падающими снежинками -->
+  <div class="snowflakes" aria-hidden="true">
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+  </div>
+
   <header>
     <div class="container nav-container">
       <a href="#" class="logo">
         Ax<span>Kuon</span>
       </a>
       <div class="nav-links">
-        <a href="#about">О нас</a>
         <a href="#content">Релизы и новости</a>
         <a href="#social">Соцсети</a>
         <a href="#contact" class="btn-outline"><i class="far fa-envelope"></i> Связаться</a>
@@ -761,30 +961,18 @@
       </div>
     </section>
 
-    <!-- О нас -->
-    <section id="about">
-      <div class="container">
-        <h2 class="section-title">О компании</h2>
-        <p class="section-subtitle">Мы верим в качественный софт и открытое сообщество.</p>
-        <div class="grid">
-          <div class="card">
-            <i class="fas fa-desktop"></i>
-            <h3>Десктопная разработка</h3>
-            <p>Создаём нативные приложения для Android, Linux и Windows. От небольших утилит до полноценных продуктов с современным интерфейсом.</p>
-          </div>
-          <div class="card">
-            <i class="fas fa-code-branch"></i>
-            <h3>Open-source проекты</h3>
-            <p>Публикуем библиотеки, инструменты и целые приложения с открытым исходным кодом.</p>
-          </div>
-          <div class="card">
-            <i class="fas fa-users"></i>
-            <h3>Комьюнити</h3>
-            <p>Присоединяйтесь к AxKuon и растите вместе с нами.</p>
-          </div>
+    <!-- Блок новости / релиза -->
+    <div class="container">
+      <div class="updates-banner">
+        <div class="updates-banner-content">
+          <h3><i class="fas fa-tree"></i> Праздничный релиз: LangTest</h3>
+          <p>Приложение для изучения английского языка <strong>LangTest</strong> теперь доступно в Google Play. Скачайте и начните учиться уже сегодня!</p>
         </div>
+        <a href="https://play.google.com/store/apps/details?id=com.Axkuon.english" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Скачать в Google Play <i class="fab fa-google-play"></i>
+        </a>
       </div>
-    </section>
+    </div>
 
     <!-- Релизы и новости -->
     <section id="content">
@@ -826,7 +1014,7 @@
         <h2 class="section-title">Социальные сети</h2>
         <p class="section-subtitle">Подписывайтесь, чтобы следить за новинками и релизами.</p>
         <div class="social-icons text-links">
-            <a href="https://t.me/AxKuon" aria-label="Telegram" class="social-text-link tg-link">
+            <a href="https://t.me/AxKuon" aria-label="Telegram" class="social-text-link tg-link" target="_blank" rel="noopener noreferrer">
                 Telegram
             </a>
 
@@ -841,10 +1029,17 @@
             <a href="https://www.rustore.ru/catalog/developer/ch7shq" target="_blank" rel="noopener noreferrer" aria-label="RuStore" class="social-text-link rustore-link">
                 RuStore
             </a>
+
+            <!-- Добавлена ссылка на Google Play -->
+            <a href="https://play.google.com/store/apps/dev?id=6315908947561186024" target="_blank" rel="noopener noreferrer" aria-label="Google Play" class="social-text-link gplay-link">
+                Google Play
+            </a>
         </div>
-        <div style="margin-top: 40px; background: rgba(255,255,255,0.02); border-radius: 20px; padding: 32px; text-align: center;" id="contact">
+        
+        <!-- Блок контактов с копированием почты -->
+        <div style="margin-top: 40px; background: rgba(255,255,255,0.02); border-radius: 20px; padding: 32px; text-align: center; border: 1px solid rgba(255,255,255,0.05);" id="contact">
           <h3 style="font-size: 1.5rem; margin-bottom: 12px; color: #fff;">Остались вопросы?</h3>
-          <p style="color: #a0a0b0; margin-bottom: 20px;">Напишите нам: <strong style="color: #c4b5fd;">axkuon.ofc@gmail.com</strong></p>
+          <p style="color: #a0a0b0; margin-bottom: 20px;">Напишите нам: <span class="copy-email" id="emailToCopy" title="Нажмите, чтобы скопировать">axkuon.ofc@gmail.com</span></p>
           <a href="mailto:axkuon.ofc@gmail.com" class="btn-outline" style="font-size: 1rem;"><i class="far fa-paper-plane"></i> Написать на почту</a>
         </div>
       </div>
@@ -854,20 +1049,23 @@
   <!-- ФУТЕР -->
   <footer class="site-footer">
     <div class="container">
+      <!-- Новогодняя гирлянда -->
+      <div class="footer-garland">🎄 ✨ ❄️ ✨ 🎄</div>
+      
       <div class="footer-grid">
         <div class="footer-col">
           <a href="#" class="footer-logo">
             Ax<span>Kuon</span>
           </a>
           <p class="footer-tagline">
-            Создаём приложения для Android, Linux и Windows. Поддерживаем open-source проекты и развиваем сообщество разработчиков.
+            Создаём приложения для Android, Linux и Windows. Поддерживаем open-source проекты и развиваем сообщество разработчиков. <br><br>
+            <span style="color:#a78bfa; font-weight: 600;">С Новым годом! 🎉</span>
           </p>
         </div>
 
         <div class="footer-col">
           <h4>Разделы</h4>
           <ul class="footer-links">
-            <li><a href="#about"><i class="fas fa-info-circle"></i> О нас</a></li>
             <li><a href="releases.html"><i class="fas fa-rocket"></i> Релизы</a></li>
             <li><a href="news.html"><i class="far fa-newspaper"></i> Новости</a></li>
           </ul>
@@ -887,6 +1085,9 @@
             </a>
             <a href="https://www.rustore.ru/catalog/developer/ch7shq" class="footer-social-btn" target="_blank" rel="noopener">
               <i class="fas fa-store"></i> RuStore
+            </a>
+            <a href="https://play.google.com/store/apps/dev?id=6315908947561186024" class="footer-social-btn" target="_blank" rel="noopener">
+              <i class="fab fa-google-play"></i> Google Play
             </a>
           </div>
         </div>
@@ -913,13 +1114,7 @@
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         const href = this.getAttribute('href');
-        if (href === "#" || href === "#contact") {
-          const target = document.querySelector(href);
-          if (target) {
-            e.preventDefault();
-            target.scrollIntoView({ behavior: 'smooth' });
-          }
-        } else if (href.startsWith("#")) {
+        if (href === "#" || href === "#contact" || href === "#content" || href === "#social") {
           const target = document.querySelector(href);
           if (target) {
             e.preventDefault();
@@ -942,6 +1137,25 @@
 
     scrollTopBtn.addEventListener('click', function() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Функционал копирования почты
+    const emailElement = document.getElementById('emailToCopy');
+    const emailText = "axkuon.ofc@gmail.com";
+
+    emailElement.addEventListener('click', function() {
+      // Копируем текст в буфер обмена
+      navigator.clipboard.writeText(emailText).then(() => {
+        // Показываем подсказку "Скопировано!"
+        emailElement.classList.add('copied');
+        
+        // Убираем подсказку через 2 секунды
+        setTimeout(() => {
+          emailElement.classList.remove('copied');
+        }, 2000);
+      }).catch(err => {
+        console.error('Не удалось скопировать текст: ', err);
+      });
     });
   </script>
 </body>
