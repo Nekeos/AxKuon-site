@@ -60,16 +60,5 @@
       "icon": "check-circle",
       "image": "images/FileDrop/FileDrop-icon.png",
       "pinned": false
-    },
-    {
-      "date": "2026-12-13",
-      "category": "Обновление",
-      "title": "Шахматы и FileDrop 3.5",
-      "description": "Шахматы и FileDrop 3.5 — что нового?",
-      "md": "announcement-chess-filedrop-3.5.md",
-      "button": "Читать",
-      "icon": "check-circle",
-      "image": "images/FileDrop/FileDrop-icon.png",
-      "pinned": true
     }
 ]
