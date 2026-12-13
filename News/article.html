@@ -25,6 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
+  <!-- Скрипт рекламы Mail.ru (загружаем один раз) -->
   <script async src="https://ad.mail.ru/static/ads-async.js"></script>
 
   <!-- Markdown parser -->
@@ -76,7 +77,6 @@
       text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
     }
 
-    /* Задаем разные размеры и скорости падения для естественности */
     .snowflake:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; font-size: 1.5rem; opacity: 0.9; }
     .snowflake:nth-child(2) { left: 20%; animation-duration: 12s; animation-delay: 2s; font-size: 1rem; opacity: 0.6; }
     .snowflake:nth-child(3) { left: 30%; animation-duration: 10s; animation-delay: 4s; font-size: 1.8rem; opacity: 0.8; }
@@ -91,12 +91,8 @@
     .snowflake:nth-child(12) { left: 85%; animation-duration: 12s; animation-delay: 4s; font-size: 1.2rem; opacity: 0.7; }
 
     @keyframes fall {
-      0% {
-        transform: translateY(-10px) rotate(0deg);
-      }
-      100% {
-        transform: translateY(100vh) rotate(360deg);
-      }
+      0% { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
     }
 
     body::before {
@@ -149,10 +145,7 @@
 
     .sidebar::-webkit-scrollbar { width: 4px; }
     .sidebar::-webkit-scrollbar-track { background: transparent; }
-    .sidebar::-webkit-scrollbar-thumb {
-      background: rgba(167, 139, 250, 0.2);
-      border-radius: 4px;
-    }
+    .sidebar::-webkit-scrollbar-thumb { background: rgba(167, 139, 250, 0.2); border-radius: 4px; }
 
     .sidebar-block {
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.02) 100%);
@@ -192,11 +185,7 @@
     }
 
     .toc-list a:hover { color: #fff; background: rgba(167, 139, 250, 0.08); }
-    .toc-list a.active {
-      color: #c4b5fd;
-      background: rgba(167, 139, 250, 0.12);
-      border-left-color: #a78bfa;
-    }
+    .toc-list a.active { color: #c4b5fd; background: rgba(167, 139, 250, 0.12); border-left-color: #a78bfa; }
 
     .sidebar-social { display: flex; flex-direction: column; gap: 8px; }
 
@@ -1042,21 +1031,22 @@
           <a href="https://max.ru/channel_axkuon" class="sidebar-social-btn" target="_blank" rel="noopener"><i class="fas fa-comment-dots"></i> MAX</a>
           <a href="https://vk.ru/axkuon" class="sidebar-social-btn" target="_blank" rel="noopener"><i class="fab fa-vk"></i> VK</a>
           <a href="https://www.rustore.ru/catalog/developer/ch7shq" class="sidebar-social-btn" target="_blank" rel="noopener"><i class="fas fa-store"></i> RuStore</a>
+          <!-- Добавлена ссылка на Google Play -->
+          <a href="https://play.google.com/store/apps/dev?id=6315908947561186024" class="sidebar-social-btn" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Google Play</a>
         </div>
       </div>
       <button class="btn-up" id="mobileBtnUp" type="button"><i class="fas fa-arrow-up"></i> Наверх</button>
     </div>
   </div>
 
+  <!-- Реклама сверху (мобильная) -->
   <div class="mobile-ad-top">
     <ins class="mrg-tag"
         style="display:inline-block;width:240px;height:400px"
         data-ad-client="ad-2132352"
-        data-ad-slot="2132352">
+        data-ad-slot="2132352"
+        data-ad-format="240x400">
     </ins>
-    <script>
-        (MRGtag = window.MRGtag || []).push({});
-    </script>
   </div>
 
   <div class="article-layout">
@@ -1072,6 +1062,8 @@
           <a href="https://max.ru/channel_axkuon" class="sidebar-social-btn" target="_blank" rel="noopener"><i class="fas fa-comment-dots"></i> MAX</a>
           <a href="https://vk.ru/axkuon" class="sidebar-social-btn" target="_blank" rel="noopener"><i class="fab fa-vk"></i> VK</a>
           <a href="https://www.rustore.ru/catalog/developer/ch7shq" class="sidebar-social-btn" target="_blank" rel="noopener"><i class="fas fa-store"></i> RuStore</a>
+          <!-- Добавлена ссылка на Google Play -->
+          <a href="https://play.google.com/store/apps/dev?id=6315908947561186024" class="sidebar-social-btn" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Google Play</a>
         </div>
       </div>
       <button class="btn-up" id="desktopBtnUp" type="button"><i class="fas fa-arrow-up"></i> Наверх</button>
@@ -1085,15 +1077,14 @@
     </main>
   </div>
 
+  <!-- Реклама снизу (мобильная) -->
   <div class="mobile-ad-bottom">
     <ins class="mrg-tag"
         style="display:inline-block;width:240px;height:400px"
         data-ad-client="ad-2132352"
-        data-ad-slot="2132352">
+        data-ad-slot="2132352"
+        data-ad-format="240x400">
     </ins>
-    <script>
-        (MRGtag = window.MRGtag || []).push({});
-    </script>
   </div>
 
   <footer class="site-footer">
@@ -1118,6 +1109,8 @@
             <a href="https://max.ru/channel_axkuon" class="footer-social-btn" target="_blank" rel="noopener"><i class="fas fa-comment-dots"></i> MAX</a>
             <a href="https://vk.ru/axkuon" class="footer-social-btn" target="_blank" rel="noopener"><i class="fab fa-vk"></i> VK</a>
             <a href="https://www.rustore.ru/catalog/developer/ch7shq" class="footer-social-btn" target="_blank" rel="noopener"><i class="fas fa-store"></i> RuStore</a>
+            <!-- Добавлена ссылка на Google Play -->
+            <a href="https://play.google.com/store/apps/dev?id=6315908947561186024" class="footer-social-btn" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Google Play</a>
           </div>
         </div>
       </div>
@@ -1132,49 +1125,43 @@
     <i class="fas fa-arrow-up"></i>
   </button>
 
+  <!-- Реклама слева -->
   <div class="ad-side ad-left">
     <div class="ad-block">
       <ins class="mrg-tag"
           style="display:inline-block;width:240px;height:400px"
           data-ad-client="ad-2132352"
-          data-ad-slot="2132352">
+          data-ad-slot="2132352"
+          data-ad-format="240x400">
       </ins>
-      <script>
-          (MRGtag = window.MRGtag || []).push({});
-      </script>
     </div>
     <div class="ad-block">
       <ins class="mrg-tag"
           style="display:inline-block;width:240px;height:400px"
           data-ad-client="ad-2132352"
-          data-ad-slot="2132352">
+          data-ad-slot="2132352"
+          data-ad-format="240x400">
       </ins>
-      <script>
-          (MRGtag = window.MRGtag || []).push({});
-      </script>
     </div>
   </div>
 
+  <!-- Реклама справа -->
   <div class="ad-side ad-right">
     <div class="ad-block">
       <ins class="mrg-tag"
           style="display:inline-block;width:240px;height:400px"
           data-ad-client="ad-2132352"
-          data-ad-slot="2132352">
+          data-ad-slot="2132352"
+          data-ad-format="240x400">
       </ins>
-      <script>
-          (MRGtag = window.MRGtag || []).push({});
-      </script>
     </div>
     <div class="ad-block">
       <ins class="mrg-tag"
           style="display:inline-block;width:240px;height:400px"
           data-ad-client="ad-2132352"
-          data-ad-slot="2132352">
+          data-ad-slot="2132352"
+          data-ad-format="240x400">
       </ins>
-      <script>
-          (MRGtag = window.MRGtag || []).push({});
-      </script>
     </div>
   </div>
 
@@ -1188,7 +1175,6 @@
   var params = new URLSearchParams(window.location.search);
   var file = params.get('file');
 
-  // Принимаем и ?file=name, и ?file=name.md
   if (file) file = file.replace(/\.md$/i, '');
 
   var mainEl = document.getElementById('articleMain');
@@ -1206,18 +1192,15 @@
   // ============================================
   // 2. Загружаем статью через GitHub API (обход Jekyll)
   // ============================================
-  // Замените "Nekeos/AxKuon-site" и "main" на ваши реальные данные, если они отличаются.
   var githubUser = "Nekeos";
   var githubRepo = "AxKuon-site";
   var githubBranch = "main"; 
   
   var mdFileName = file + '.md';
-  // URL для получения сырого контента через API (работает в 100% случаев)
   var apiUrl = 'https://api.github.com/repos/' + githubUser + '/' + githubRepo + '/contents/News/' + mdFileName + '?ref=' + githubBranch;
 
   var articleMeta = null;
 
-  // Сначала грузим метаданные из news.json (чтобы взять заголовок и т.д.)
   fetch('../news.json')
     .then(function(r) { return r.ok ? r.json() : []; })
     .catch(function() { return []; })
@@ -1225,11 +1208,9 @@
       articleMeta = (news || []).find(function(n) {
         return n.md && n.md.replace(/\.md$/i, '') === file;
       });
-      
-      // Теперь запрашиваем саму статью через GitHub API
       return fetch(apiUrl, {
         headers: {
-          'Accept': 'application/vnd.github.v3.raw' // Говорим GitHub, что нам нужен сырой текст
+          'Accept': 'application/vnd.github.v3.raw'
         }
       });
     })
@@ -1256,13 +1237,10 @@
   function parseFrontMatter(text) {
     var meta = {};
     var body = text;
-
     var m = text.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n([\s\S]*)$/);
     if (!m) return { meta: meta, body: body };
-
     var yaml = m[1];
     body = m[2];
-
     var lines = yaml.split(/\r?\n/);
     var currentKey = null;
     var currentArr = null;
@@ -1271,7 +1249,6 @@
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i];
       if (!line.trim()) continue;
-
       var indentMatch = line.match(/^(\s*)/);
       var indent = indentMatch ? indentMatch[1].length : 0;
       var trimmed = line.trim();
@@ -1309,7 +1286,6 @@
         }
       }
     }
-
     return { meta: meta, body: body };
   }
 
@@ -1412,7 +1388,6 @@
     }
 
     body = processMarkers(body);
-
     window.marked.setOptions({ breaks: true, gfm: true });
     var html = window.marked.parse(body);
 
@@ -1754,6 +1729,7 @@
 })();
 </script>
 
+<!-- Инициализация рекламы Mail.ru (запускается один раз для всех блоков) -->
 <script>
   window.addEventListener('load', function() {
     if (window.MRGtag) {
