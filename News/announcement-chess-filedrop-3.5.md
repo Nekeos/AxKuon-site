@@ -10,7 +10,10 @@ breadcrumbTitle: Новости проекта
 figureCaption: Новые возможности проекта
 releaseLink: ../Releases/filedrop-3-5.html
 releaseText: FileDrop 3.5
-images: []
+images: [
+  - src: ../images/FileDrop/=
+    caption: р
+]
 ---
 
 ::carousel
