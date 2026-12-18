@@ -85,6 +85,51 @@
       line-height: 1.6;
     }
 
+    /* Новогодний снегопад (крупные снежинки) */
+    .snowflakes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: #ffffff;
+      font-size: 1.2rem;
+      opacity: 0.7;
+      animation: fall linear infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Задаем разные размеры и скорости падения для естественности */
+    .snowflake:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; font-size: 1.5rem; opacity: 0.9; }
+    .snowflake:nth-child(2) { left: 20%; animation-duration: 12s; animation-delay: 2s; font-size: 1rem; opacity: 0.6; }
+    .snowflake:nth-child(3) { left: 30%; animation-duration: 10s; animation-delay: 4s; font-size: 1.8rem; opacity: 0.8; }
+    .snowflake:nth-child(4) { left: 40%; animation-duration: 14s; animation-delay: 1s; font-size: 1.2rem; opacity: 0.7; }
+    .snowflake:nth-child(5) { left: 50%; animation-duration: 9s; animation-delay: 5s; font-size: 1rem; opacity: 0.5; }
+    .snowflake:nth-child(6) { left: 60%; animation-duration: 11s; animation-delay: 3s; font-size: 1.6rem; opacity: 0.8; }
+    .snowflake:nth-child(7) { left: 70%; animation-duration: 13s; animation-delay: 0s; font-size: 1.3rem; opacity: 0.7; }
+    .snowflake:nth-child(8) { left: 80%; animation-duration: 10s; animation-delay: 6s; font-size: 1.1rem; opacity: 0.6; }
+    .snowflake:nth-child(9) { left: 90%; animation-duration: 15s; animation-delay: 2s; font-size: 1.4rem; opacity: 0.9; }
+    .snowflake:nth-child(10) { left: 15%; animation-duration: 9s; animation-delay: 7s; font-size: 1.7rem; opacity: 0.8; }
+    .snowflake:nth-child(11) { left: 55%; animation-duration: 11s; animation-delay: 1s; font-size: 1rem; opacity: 0.5; }
+    .snowflake:nth-child(12) { left: 85%; animation-duration: 12s; animation-delay: 4s; font-size: 1.2rem; opacity: 0.7; }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10px) rotate(0deg);
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
     body::before {
       content: '';
       position: fixed;
@@ -93,7 +138,7 @@
       transform: translateX(-50%);
       width: 800px;
       height: 800px;
-      background: radial-gradient(circle, rgba(167, 139, 250, 0.06) 0%, transparent 60%);
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.08) 0%, transparent 60%);
       pointer-events: none;
       z-index: 0;
     }
@@ -783,6 +828,21 @@
       color: #a78bfa;
     }
 
+    /* Новогодняя гирлянда в футере */
+    .footer-garland {
+      text-align: center;
+      font-size: 1.2rem;
+      letter-spacing: 8px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.5));
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { opacity: 0.8; }
+      to { opacity: 1; text-shadow: 0 0 15px #a78bfa; }
+    }
+
     .footer-bottom {
       padding: 24px 0;
       display: flex;
@@ -944,6 +1004,22 @@
 </head>
 
 <body>
+  <!-- Фон с падающими снежинками -->
+  <div class="snowflakes" aria-hidden="true">
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+  </div>
+
   <header>
     <div class="container nav-container">
       <a href="../index.html" class="logo">
@@ -1104,13 +1180,17 @@
 
   <footer class="site-footer">
     <div class="container">
+      <!-- Новогодняя гирлянда -->
+      <div class="footer-garland">🎄 ✨ ❄️ ✨ 🎄</div>
+      
       <div class="footer-grid">
         <div class="footer-col">
           <a href="../index.html" class="footer-logo">
             Ax<span>Kuon</span>
           </a>
           <p class="footer-tagline">
-            Создаём приложения для Android, Linux и Windows. Поддерживаем open-source проекты и развиваем сообщество разработчиков.
+            Создаём приложения для Android, Linux и Windows. Поддерживаем open-source проекты и развиваем сообщество разработчиков. <br><br>
+            <span style="color:#a78bfa; font-weight: 600;">С Новым годом! 🎉</span>
           </p>
         </div>
 
